@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 YouTube Downloader</h1>
+            <p>Téléchargez vos vidéos et playlists YouTube en MP4 ou MP3</p>
+        </header>
+
+        <main>
+            <section class="download-form">
+                <form id="download-form" novalidate>
+                    <div class="input-group">
+                        <label for="url">URL YouTube (vidéo ou playlist) :</label>
+                        <input type="url" id="url" name="url" autocomplete="off"
+                               required
+                               placeholder="https://www.youtube.com/watch?v=... ou https://www.youtube.com/playlist?list=...">
+                    </div>
+
+                    <div class="options-row">
+                        <div class="input-group">
+                            <label for="format">Format :</label>
+                            <select id="format" name="format">
+                                <option value="mp4">MP4 (Vidéo)</option>
+                                <option value="mp3">MP3 (Audio)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group" id="video-quality-group">
+                            <label for="video-quality">Qualité vidéo :</label>
+                            <select id="video-quality" name="video-quality">
+                                <option value="best">Meilleure qualité</option>
+                                <option value="bv*[height<=2160]+ba/best[height<=2160]">4K (2160p)</option>
+                                <option value="bv*[height<=1080]+ba/best[height<=1080]">Full HD (1080p)</option>
+                                <option value="bv*[height<=720]+ba/best[height<=720]">HD (720p)</option>
+                                <option value="bv*[height<=480]+ba/best[height<=480]">SD (480p)</option>
+                                <option value="worst">Plus petite qualité</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group hidden" id="audio-quality-group">
+                            <label for="audio-quality">Qualité audio :</label>
+                            <select id="audio-quality" name="audio-quality">
+                                <option value="0">Meilleure qualité</option>
+                                <option value="192">192 kbps</option>
+                                <option value="128">128 kbps</option>
+                                <option value="96">96 kbps</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="preview-btn" class="btn btn-secondary">
+                            👁️ Voir la liste
+                        </button>
+                        <button type="submit" id="download-btn" class="btn btn-primary">
+                            ⬇️ Télécharger
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyse en cours...</p>
+            </div>
+
+            <div id="message" class="hidden" role="status" aria-live="polite"></div>
+
+            <section id="preview-section" class="hidden">
+                <h2>📋 Liste des vidéos à télécharger</h2>
+                <div class="playlist-info">
+                    <span id="playlist-title"></span>
+                    <span id="playlist-count"></span>
+                </div>
+                <div id="preview-list" class="video-list"></div>
+            </section>
+
+            <section id="jobs-section" class="hidden jobs-section">
+                <div class="jobs-section-header">
+                    <h2>⏳ Téléchargements</h2>
+                    <button type="button" id="clear-completed-btn" class="btn btn-secondary btn-small">
+                        🧹 Effacer les terminés
+                    </button>
+                </div>
+                <div id="jobs-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Créé avec yt-dlp | By Hitnrun</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
